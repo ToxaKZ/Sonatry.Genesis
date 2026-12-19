@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../client/Genesis.Unity/Assets/Genesis/Contracts/**/*.cs" />
+  </ItemGroup>
+</Project>

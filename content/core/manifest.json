@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "packId": "genesis.core",
+  "packVersion": "0.1.2",
+  "protocolMajor": 1,
+  "rulesVersion": "0.1.0",
+  "minClientVersion": "0.1.0",
+  "minServerVersion": "0.1.0",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "game.json",
+      "sha256": "021b035aa4df72c48fc712f38475efa46019f48232589a582c607b600ad5de33",
+      "size": 20270
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../client/Genesis.Unity/Assets/Genesis/Transport/**/*.cs" />
+    <ProjectReference Include="../Genesis.Contracts/Genesis.Contracts.csproj" />
+    <PackageReference Include="LiteNetLib" Version="2.1.5" />
+  </ItemGroup>
+</Project>

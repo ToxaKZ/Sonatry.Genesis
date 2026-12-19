@@ -1,0 +1,936 @@
+{
+  "rules": {
+    "tickRate": 20,
+    "snapshotRate": 10,
+    "sectorSize": 4,
+    "deckSize": 6,
+    "initialMaterials": 600,
+    "coreHp": 500,
+    "preparationSeconds": 60,
+    "intermissionSeconds": 25,
+    "commandDelaySeconds": 1.5,
+    "observationDelaySeconds": 0.5,
+    "eventWindowSeconds": 3,
+    "killReward": 4,
+    "waveReward": 85,
+    "dismantleRefund": 0.5,
+    "productionQueue": 3,
+    "productionRefund": 1,
+    "platformHpBonus": 0.25,
+    "platformRangeBonus": 0.2,
+    "fallDamage": 0.25,
+    "fallStunSeconds": 2,
+    "routeReviewSeconds": 0.5,
+    "routeGainRatio": 0.15,
+    "routeGainSeconds": 0.5,
+    "blockerHoldSeconds": 1,
+    "noRouteSeconds": 10,
+    "maxRules": 32,
+    "actionBudget": 32,
+    "maxChainDepth": 8,
+    "overrideSeconds": 8,
+    "crushSeconds": 8,
+    "crushCooldown": 6,
+    "crushSpeed": 1.25,
+    "crushMaxMass": 2,
+    "crushDistance": 20
+  },
+  "units": [
+    {
+      "id": "thunder",
+      "name": "Гром",
+      "role": "Артиллерия",
+      "cost": 100,
+      "buildSeconds": 3,
+      "hp": 180,
+      "range": 9,
+      "width": 2,
+      "depth": 2,
+      "speed": 0,
+      "platform": false,
+      "canUsePlatform": true,
+      "ability": {
+        "id": "bombard",
+        "opcode": "Explosion",
+        "damageType": "Explosion",
+        "damage": 45,
+        "radius": 2,
+        "cooldown": 3,
+        "status": "Stunned",
+        "statusSeconds": 0.6,
+        "duration": 0.25
+      },
+      "actions": [
+        "Залп по области",
+        "Приоритет цели",
+        "Ожидание события"
+      ],
+      "events": [
+        "ShotFired",
+        "TargetKilled",
+        "CooldownReady"
+      ],
+      "examples": [
+        "Построй Гром в A12",
+        "Тоха, стреляй по Сейсмогрызу"
+      ]
+    },
+    {
+      "id": "frost",
+      "name": "Мороз",
+      "role": "Криобашня",
+      "cost": 70,
+      "buildSeconds": 2,
+      "hp": 110,
+      "range": 6,
+      "width": 1,
+      "depth": 1,
+      "speed": 0,
+      "platform": false,
+      "canUsePlatform": true,
+      "ability": {
+        "id": "freeze_pulse",
+        "opcode": "Freeze",
+        "damageType": "Cold",
+        "damage": 5,
+        "radius": 2,
+        "cooldown": 5,
+        "status": "Frozen",
+        "statusSeconds": 2
+      },
+      "actions": [
+        "Криоимпульс",
+        "Приоритет группы"
+      ],
+      "events": [
+        "CryoPulseExecuted",
+        "TargetsFrozen",
+        "CooldownReady",
+        "ColdImmuneTargetDetected"
+      ],
+      "examples": [
+        "Построй Мороз в D6",
+        "Мороз, замораживай группу"
+      ]
+    },
+    {
+      "id": "vortex",
+      "name": "Воронка",
+      "role": "Контроль группы",
+      "cost": 90,
+      "buildSeconds": 3,
+      "hp": 140,
+      "range": 7,
+      "width": 2,
+      "depth": 2,
+      "speed": 0,
+      "platform": false,
+      "canUsePlatform": true,
+      "ability": {
+        "id": "pull_group",
+        "opcode": "Pull",
+        "damageType": "PhysicalBite",
+        "damage": 0,
+        "radius": 2,
+        "cooldown": 6,
+        "status": "Rooted",
+        "statusSeconds": 1,
+        "maxTargets": 5,
+        "distance": 2
+      },
+      "actions": [
+        "Стянуть группу"
+      ],
+      "events": [
+        "GroupPulled",
+        "PullFailed",
+        "CooldownReady"
+      ],
+      "examples": [
+        "Построй Воронку в D5",
+        "Воронка, стягивай троих"
+      ]
+    },
+    {
+      "id": "spark",
+      "name": "Искра",
+      "role": "Огнемёт",
+      "cost": 75,
+      "buildSeconds": 2,
+      "hp": 120,
+      "range": 4,
+      "width": 1,
+      "depth": 1,
+      "speed": 0,
+      "platform": false,
+      "canUsePlatform": true,
+      "ability": {
+        "id": "flame_burst",
+        "opcode": "Flame",
+        "damageType": "Fire",
+        "damage": 0,
+        "radius": 1,
+        "cooldown": 4,
+        "status": "Burning",
+        "statusSeconds": 4,
+        "duration": 1
+      },
+      "actions": [
+        "Огненная струя",
+        "Удержание прохода"
+      ],
+      "events": [
+        "BurstStarted",
+        "BurningApplied",
+        "CooldownReady"
+      ],
+      "examples": [
+        "Построй Искру в B5",
+        "Искра, поджигай врагов в проходе"
+      ]
+    },
+    {
+      "id": "bastion",
+      "name": "Бастион",
+      "role": "Стена-платформа",
+      "cost": 40,
+      "buildSeconds": 2,
+      "hp": 300,
+      "range": 0,
+      "width": 4,
+      "depth": 4,
+      "speed": 0,
+      "platform": true,
+      "canUsePlatform": false,
+      "ability": null,
+      "actions": [
+        "Перекрыть проход",
+        "Поднять башню"
+      ],
+      "events": [
+        "Damaged",
+        "HpBelowThreshold",
+        "SupportDestroyed"
+      ],
+      "examples": [
+        "Построй Бастион в B6, назови Уступ",
+        "Построй Гром на Уступе"
+      ]
+    },
+    {
+      "id": "barracks",
+      "name": "Казарма",
+      "role": "Производство пехоты",
+      "cost": 100,
+      "buildSeconds": 4,
+      "hp": 220,
+      "range": 0,
+      "width": 3,
+      "depth": 3,
+      "speed": 0,
+      "platform": false,
+      "canUsePlatform": false,
+      "ability": null,
+      "actions": [
+        "Произвести пехотинца",
+        "Назначить точку сбора"
+      ],
+      "events": [
+        "ProductionStarted",
+        "UnitProduced",
+        "QueueEmpty"
+      ],
+      "examples": [
+        "Построй Казарму в B4, назови Север",
+        "Север, создай пехотинца"
+      ]
+    },
+    {
+      "id": "infantry",
+      "name": "Пехотинец",
+      "role": "Лёгкая пехота",
+      "cost": 20,
+      "buildSeconds": 4,
+      "hp": 45,
+      "range": 5,
+      "width": 1,
+      "depth": 1,
+      "speed": 3,
+      "platform": false,
+      "canUsePlatform": false,
+      "ability": {
+        "id": "rifle",
+        "opcode": "Shot",
+        "damageType": "Bullet",
+        "damage": 6,
+        "radius": 0,
+        "cooldown": 1
+      },
+      "actions": [
+        "Идти",
+        "Держать сектор",
+        "Атаковать",
+        "Прикрывать"
+      ],
+      "events": [
+        "Arrived",
+        "TargetSpotted",
+        "TargetKilled"
+      ],
+      "examples": [
+        "Север, создай пехотинца",
+        "Лис, держи B5"
+      ],
+      "collisionRadius": 0.3
+    },
+    {
+      "id": "tank",
+      "name": "Танк",
+      "role": "Тяжёлая бронетехника",
+      "cost": 150,
+      "buildSeconds": 5,
+      "hp": 300,
+      "range": 7,
+      "width": 2,
+      "depth": 3,
+      "speed": 2,
+      "platform": false,
+      "canUsePlatform": false,
+      "ability": {
+        "id": "cannon",
+        "opcode": "Shot",
+        "damageType": "Explosion",
+        "damage": 30,
+        "radius": 0,
+        "cooldown": 3
+      },
+      "actions": [
+        "Идти",
+        "Стрелять",
+        "Давить мелких врагов"
+      ],
+      "events": [
+        "Arrived",
+        "CrushStarted",
+        "EnemyCrushed",
+        "CrushBlocked"
+      ],
+      "examples": [
+        "Построй Танк в C5",
+        "Бублик, дави гадов в D6"
+      ]
+    }
+  ],
+  "enemies": [
+    {
+      "id": "runner",
+      "name": "Бегун",
+      "hp": 35,
+      "speed": 3.5,
+      "structureDps": 5,
+      "coreDps": 12,
+      "width": 1,
+      "depth": 1,
+      "crushable": true,
+      "mass": 1,
+      "boss": false,
+      "damageResistances": {},
+      "statusResistances": {}
+    },
+    {
+      "id": "biter",
+      "name": "Грызун",
+      "hp": 70,
+      "speed": 2,
+      "structureDps": 25,
+      "coreDps": 24,
+      "width": 1,
+      "depth": 1,
+      "crushable": true,
+      "mass": 1.5,
+      "boss": false,
+      "damageResistances": {},
+      "statusResistances": {}
+    },
+    {
+      "id": "armored",
+      "name": "Панцирник",
+      "hp": 160,
+      "speed": 1.5,
+      "structureDps": 15,
+      "coreDps": 20,
+      "width": 2,
+      "depth": 2,
+      "crushable": false,
+      "mass": 5,
+      "boss": false,
+      "damageResistances": {
+        "Bullet": 0
+      },
+      "statusResistances": {}
+    },
+    {
+      "id": "rime",
+      "name": "Инейник",
+      "hp": 58,
+      "speed": 2.6,
+      "structureDps": 10,
+      "coreDps": 13,
+      "width": 1,
+      "depth": 1,
+      "crushable": true,
+      "mass": 1,
+      "boss": false,
+      "damageResistances": {
+        "Cold": 0
+      },
+      "statusResistances": {
+        "Frozen": 0
+      }
+    },
+    {
+      "id": "coal",
+      "name": "Угольник",
+      "hp": 75,
+      "speed": 2.4,
+      "structureDps": 13,
+      "coreDps": 16,
+      "width": 1,
+      "depth": 1,
+      "crushable": true,
+      "mass": 1.4,
+      "boss": false,
+      "damageResistances": {
+        "Fire": 0
+      },
+      "statusResistances": {
+        "Burning": 0
+      }
+    },
+    {
+      "id": "damper",
+      "name": "Гаситель",
+      "hp": 60,
+      "speed": 2.8,
+      "structureDps": 10,
+      "coreDps": 16,
+      "width": 1,
+      "depth": 1,
+      "crushable": true,
+      "mass": 1,
+      "boss": false,
+      "damageResistances": {
+        "Explosion": 0
+      },
+      "statusResistances": {}
+    },
+    {
+      "id": "seismic",
+      "name": "Сейсмогрыз",
+      "hp": 380,
+      "speed": 1.25,
+      "structureDps": 38,
+      "coreDps": 45,
+      "width": 2,
+      "depth": 3,
+      "crushable": false,
+      "mass": 9,
+      "boss": true,
+      "damageResistances": {},
+      "statusResistances": {
+        "Frozen": 0.35,
+        "Rooted": 0.35,
+        "Stunned": 0.35,
+        "Pull": 0
+      }
+    }
+  ],
+  "statuses": [
+    {
+      "id": "Frozen",
+      "name": "Заморозка",
+      "maxSeconds": 3,
+      "damage": 0,
+      "interval": 0,
+      "damageType": null
+    },
+    {
+      "id": "Burning",
+      "name": "Горение",
+      "maxSeconds": 8,
+      "damage": 8,
+      "interval": 1,
+      "damageType": "Fire"
+    },
+    {
+      "id": "Rooted",
+      "name": "Оцепенение",
+      "maxSeconds": 2,
+      "damage": 0,
+      "interval": 0,
+      "damageType": null
+    },
+    {
+      "id": "Stunned",
+      "name": "Оглушение",
+      "maxSeconds": 2,
+      "damage": 0,
+      "interval": 0,
+      "damageType": null
+    }
+  ],
+  "maps": [
+    {
+      "id": "perimeter",
+      "name": "Посадочный периметр",
+      "columns": 6,
+      "rows": 12,
+      "core": {
+        "x": 1,
+        "z": 21,
+        "width": 2,
+        "depth": 2,
+        "height": 0,
+        "blocked": false
+      },
+      "spawns": [
+        {
+          "x": 22,
+          "z": 9
+        },
+        {
+          "x": 13,
+          "z": 46
+        }
+      ],
+      "terrain": [
+        {
+          "x": 8,
+          "z": 24,
+          "width": 9,
+          "depth": 8,
+          "height": 1,
+          "blocked": false
+        }
+      ],
+      "ramps": [
+        {
+          "x": 10,
+          "z": 22,
+          "width": 4,
+          "depth": 4,
+          "height": 0,
+          "blocked": false
+        },
+        {
+          "x": 12,
+          "z": 30,
+          "width": 3,
+          "depth": 4,
+          "height": 0,
+          "blocked": false
+        }
+      ],
+      "waves": [
+        {
+          "spawns": [
+            {
+              "enemyId": "runner",
+              "spawn": 0,
+              "count": 11,
+              "startSeconds": 0,
+              "intervalSeconds": 4.2
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "enemyId": "runner",
+              "spawn": 0,
+              "count": 8,
+              "startSeconds": 0,
+              "intervalSeconds": 4.4
+            },
+            {
+              "enemyId": "biter",
+              "spawn": 1,
+              "count": 6,
+              "startSeconds": 3,
+              "intervalSeconds": 6
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "enemyId": "armored",
+              "spawn": 0,
+              "count": 4,
+              "startSeconds": 3,
+              "intervalSeconds": 10
+            },
+            {
+              "enemyId": "runner",
+              "spawn": 1,
+              "count": 9,
+              "startSeconds": 0,
+              "intervalSeconds": 4.5
+            },
+            {
+              "enemyId": "biter",
+              "spawn": 1,
+              "count": 3,
+              "startSeconds": 8,
+              "intervalSeconds": 12
+            }
+          ]
+        }
+      ],
+      "noBuild": [
+        {
+          "x": 21,
+          "z": 8,
+          "width": 3,
+          "depth": 3,
+          "height": 0,
+          "blocked": false
+        },
+        {
+          "x": 12,
+          "z": 44,
+          "width": 4,
+          "depth": 4,
+          "height": 0,
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "id": "rift",
+      "name": "Разлом",
+      "columns": 6,
+      "rows": 12,
+      "core": {
+        "x": 1,
+        "z": 21,
+        "width": 2,
+        "depth": 2,
+        "height": 0,
+        "blocked": false
+      },
+      "spawns": [
+        {
+          "x": 20,
+          "z": 5
+        },
+        {
+          "x": 17,
+          "z": 43
+        }
+      ],
+      "terrain": [
+        {
+          "x": 8,
+          "z": 0,
+          "width": 4,
+          "depth": 17,
+          "height": 2,
+          "blocked": true
+        },
+        {
+          "x": 8,
+          "z": 17,
+          "width": 4,
+          "depth": 13,
+          "height": 1,
+          "blocked": false
+        },
+        {
+          "x": 12,
+          "z": 17,
+          "width": 7,
+          "depth": 13,
+          "height": 1,
+          "blocked": false
+        },
+        {
+          "x": 13,
+          "z": 20,
+          "width": 5,
+          "depth": 7,
+          "height": 2,
+          "blocked": false
+        },
+        {
+          "x": 8,
+          "z": 30,
+          "width": 4,
+          "depth": 9,
+          "height": 2,
+          "blocked": true
+        },
+        {
+          "x": 5,
+          "z": 35,
+          "width": 3,
+          "depth": 4,
+          "height": 2,
+          "blocked": true
+        }
+      ],
+      "ramps": [
+        {
+          "x": 6,
+          "z": 19,
+          "width": 4,
+          "depth": 4,
+          "height": 0,
+          "blocked": false
+        },
+        {
+          "x": 17,
+          "z": 26,
+          "width": 4,
+          "depth": 4,
+          "height": 0,
+          "blocked": false
+        },
+        {
+          "x": 12,
+          "z": 21,
+          "width": 3,
+          "depth": 1,
+          "height": 0,
+          "blocked": false
+        }
+      ],
+      "waves": [
+        {
+          "spawns": [
+            {
+              "enemyId": "rime",
+              "spawn": 0,
+              "count": 8,
+              "startSeconds": 0,
+              "intervalSeconds": 5
+            },
+            {
+              "enemyId": "runner",
+              "spawn": 1,
+              "count": 7,
+              "startSeconds": 2,
+              "intervalSeconds": 5.5
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "enemyId": "coal",
+              "spawn": 1,
+              "count": 7,
+              "startSeconds": 0,
+              "intervalSeconds": 5
+            },
+            {
+              "enemyId": "damper",
+              "spawn": 0,
+              "count": 6,
+              "startSeconds": 4,
+              "intervalSeconds": 6
+            },
+            {
+              "enemyId": "biter",
+              "spawn": 1,
+              "count": 4,
+              "startSeconds": 2,
+              "intervalSeconds": 9
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "enemyId": "seismic",
+              "spawn": 1,
+              "count": 1,
+              "startSeconds": 14,
+              "intervalSeconds": 12
+            },
+            {
+              "enemyId": "armored",
+              "spawn": 0,
+              "count": 3,
+              "startSeconds": 0,
+              "intervalSeconds": 13
+            },
+            {
+              "enemyId": "damper",
+              "spawn": 1,
+              "count": 7,
+              "startSeconds": 0,
+              "intervalSeconds": 6.5
+            }
+          ]
+        }
+      ],
+      "noBuild": [
+        {
+          "x": 19,
+          "z": 4,
+          "width": 5,
+          "depth": 5,
+          "height": 0,
+          "blocked": false
+        },
+        {
+          "x": 16,
+          "z": 42,
+          "width": 5,
+          "depth": 5,
+          "height": 0,
+          "blocked": false
+        }
+      ]
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "thunder-tradeoff",
+      "typeId": "thunder",
+      "name": "Широкий залп",
+      "description": "Радиус взрыва +50%, перезарядка +25%.",
+      "multipliers": {
+        "Radius": 1.5,
+        "Cooldown": 1.25
+      }
+    },
+    {
+      "id": "frost-tradeoff",
+      "typeId": "frost",
+      "name": "Глубокая заморозка",
+      "description": "Длительность заморозки +35%, радиус импульса −50%.",
+      "multipliers": {
+        "StatusSeconds": 1.35,
+        "Radius": 0.5
+      }
+    },
+    {
+      "id": "vortex-tradeoff",
+      "typeId": "vortex",
+      "name": "Тяжёлый вихрь",
+      "description": "До 7 целей вместо 5, перезарядка +25%.",
+      "multipliers": {
+        "MaxTargets": 1.4,
+        "Cooldown": 1.25
+      }
+    },
+    {
+      "id": "spark-tradeoff",
+      "typeId": "spark",
+      "name": "Долгое горение",
+      "description": "Горение +50%, дальность струи −20%.",
+      "multipliers": {
+        "StatusSeconds": 1.5,
+        "Range": 0.8
+      }
+    },
+    {
+      "id": "bastion-tradeoff",
+      "typeId": "bastion",
+      "name": "Укреплённая опора",
+      "description": "HP стен +30%, новые стены дороже на 25%.",
+      "multipliers": {
+        "Hp": 1.3,
+        "Cost": 1.25
+      }
+    },
+    {
+      "id": "barracks-tradeoff",
+      "typeId": "barracks",
+      "name": "Ускоренный выпуск",
+      "description": "Производство пехоты на 25% быстрее, строительство Казармы дольше на 25%.",
+      "multipliers": {
+        "ProductionSeconds": 0.75,
+        "BuildSeconds": 1.25
+      }
+    },
+    {
+      "id": "infantry-tradeoff",
+      "typeId": "infantry",
+      "name": "Лёгкое снаряжение",
+      "description": "Скорость пехоты +30%, здоровье −20%.",
+      "multipliers": {
+        "Speed": 1.3,
+        "Hp": 0.8
+      }
+    },
+    {
+      "id": "tank-tradeoff",
+      "typeId": "tank",
+      "name": "Усиленная трансмиссия",
+      "description": "Скорость тарана +30%, перезарядка пушки +25%.",
+      "multipliers": {
+        "CrushSpeed": 1.3,
+        "Cooldown": 1.25
+      }
+    }
+  ],
+  "deckPresets": [
+    [
+      "thunder",
+      "frost",
+      "bastion",
+      "barracks",
+      "infantry",
+      "tank"
+    ],
+    [
+      "thunder",
+      "frost",
+      "vortex",
+      "spark",
+      "bastion",
+      "tank"
+    ]
+  ],
+  "sectorAliases": {
+    "A": [
+      "а",
+      "эй",
+      "альфа"
+    ],
+    "B": [
+      "б",
+      "бэ",
+      "би",
+      "браво"
+    ],
+    "C": [
+      "с",
+      "си",
+      "ц",
+      "це",
+      "цэ",
+      "чарли"
+    ],
+    "D": [
+      "д",
+      "дэ",
+      "ди",
+      "дельта"
+    ],
+    "E": [
+      "е",
+      "и",
+      "эхо",
+      "эха"
+    ],
+    "F": [
+      "ф",
+      "эф",
+      "фокстрот"
+    ]
+  }
+}

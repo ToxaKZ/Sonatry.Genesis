@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Genesis.Application/Genesis.Application.csproj" />
+    <Project Path="src/Genesis.Contracts/Genesis.Contracts.csproj" />
+    <Project Path="src/Genesis.Server/Genesis.Server.csproj" />
+    <Project Path="src/Genesis.Simulation/Genesis.Simulation.csproj" />
+    <Project Path="src/Genesis.Transport/Genesis.Transport.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Genesis.Integration.Tests/Genesis.Integration.Tests.csproj" />
+    <Project Path="tests/Genesis.Simulation.Tests/Genesis.Simulation.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Genesis.HeadlessClient/Genesis.HeadlessClient.csproj" />
+  </Folder>
+</Solution>
