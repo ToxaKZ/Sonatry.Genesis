@@ -43,7 +43,7 @@ Luna придумает название, если его не указать. �
 
 Для клиента нужны Unity 6000.3.29f1 с поддержкой macOS Mono, Xcode Command Line Tools, Python 3 и Rust 1.100.0 через rustup. Сервер и тесты используют .NET SDK 10.0.403. Сборка проверена на Mac с Apple silicon.
 
-В пустом каталоге клонируйте три репозитория. Путь к пакету в Unity Package Manager задан относительно папки игры.
+В пустом каталоге клонируйте три репозитория. Путь к пакету в Unity Package Manager задан относительно папки игры. Каталог `Sonatry/Sources` создадут команды ниже. Для сборки достаточно игры, Core и Unity-пакета.
 
 ```sh
 git clone https://github.com/ToxaKZ/Sonatry.Genesis.git
@@ -69,7 +69,7 @@ export GENESIS_UNITY_EDITOR="/Applications/Unity/Hub/Editor/6000.3.29f1/Unity.ap
 
 ## Как устроена игра
 
-Unity-клиент передаёт звук в [Sonatry.Unity](https://github.com/ToxaKZ/Sonatry.Unity). Локальный процесс на Rust возвращает текст. В игре остаются управление клавишей V, рация и разбор приказов. Сервер проверяет приказы и рассчитывает бой. Общие контракты и сетевой код лежат в `client/Genesis.Unity/Assets/Genesis/`, ими пользуются и .NET-проекты. Для запуска тестов сервера Unity не нужна.
+Unity-клиент передаёт звук в [Sonatry.Unity](https://github.com/ToxaKZ/Sonatry.Unity). Пакет запускает локальный процесс на Rust. Он распознаёт речь через [Sonatry.Core](https://github.com/ToxaKZ/Sonatry.Core) и возвращает текст в игру. В игре остаются управление клавишей V, рация и разбор приказов. Сервер проверяет приказы и рассчитывает бой. Общие контракты и сетевой код лежат в `client/Genesis.Unity/Assets/Genesis/`, ими пользуются и .NET-проекты. Для запуска тестов сервера Unity не нужна.
 
 ## Компилятор тактик
 
